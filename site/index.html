@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Inspect CSV headers, row widths, missing values, and probable column types in your browser."><title>CSV Schema Inspector</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script></head>
+<body><main><header><p class="eyebrow">Data preparation</p><h1>Check the table before importing.</h1><p>Inspect CSV headers, row widths, missing values, and probable column types in your browser.</p></header>
+<div class="grid"><section class="panel editor"><h2>CSV sample</h2><label for="field-0">Comma-separated data</label><textarea id="field-0" rows="11" maxlength="24000" aria-describedby="help-0"></textarea><p class="help" id="help-0">Paste a small sample with one header row. Quoted commas and line breaks are supported.</p>
+<div class="actions"><button id="run">Inspect CSV</button><button id="sample" class="secondary">Load example</button></div></section>
+<section class="panel"><h2>Schema report</h2><pre id="output">Load the example or enter your own material.</pre>
+<button id="export" disabled>Download Markdown</button></section></div>
+<p role="status" id="status"></p>
+<footer><label><input id="show-credit" type="checkbox" checked> Show template credit</label>
+<a id="credit" href="https://github.com/skdas20/csv-schema-inspector">Built with csv-schema-inspector by skdas20</a></footer>
+</main></body></html>

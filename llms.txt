@@ -1,0 +1,8 @@
+# CSV Schema Inspector
+
+> Inspect CSV headers, row widths, missing values, and probable column types in your browser.
+
+- [Demo](https://skdas20.github.io/csv-schema-inspector/)
+- [Source and setup](https://github.com/skdas20/csv-schema-inspector)
+
+Static browser tool. Node.js 24 builds and tests the site. MIT license.
