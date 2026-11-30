@@ -8,3 +8,8 @@ test('quoted commas, escaped quotes, and line breaks are preserved',()=>{
 test('ragged rows do not count as blanks or influence inferred type',()=>{
  assert.match(analyze(['a,b\n1,x\n3\n,y']),/Ragged rows: 1[\s\S]*a: number, 1 blank/);
 });
+
+test('counts a quoted empty value as a row while skipping a blank line',()=>{
+ assert.deepEqual(parse('column\n\n""\n'),[['column'],['']]);
+ assert.match(analyze(['column\n""']),/Data rows: 1[\s\S]*column: unknown, 1 blank/);
+});

@@ -1,9 +1,9 @@
 export function parse(raw) {
   const source = raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
   const rows = [];
-  let row=[],value='',mode='field';
+  let row=[],value='',mode='field',quoted=false;
   function cell(){ row.push(value); value=''; mode='field'; }
-  function record(){ cell(); if(row.some((v)=>v.trim()) || row.length>1) rows.push(row); row=[]; }
+  function record(){ cell(); if(quoted || row.some((v)=>v.trim()) || row.length>1) rows.push(row); row=[]; quoted=false; }
   for(let i=0;i<source.length;i++){
     const c=source[i];
     if(mode==='quote'){
@@ -15,7 +15,7 @@ export function parse(raw) {
     else if(mode==='closed') throw new Error('Unexpected text after closing quote.');
     else if(c==='"'){
       if(value) throw new Error('Unexpected quote in unquoted field.');
-      mode='quote';
+      mode='quote'; quoted=true;
     }else value+=c;
   }
   if(mode==='quote') throw new Error('A quoted field was not closed.');
