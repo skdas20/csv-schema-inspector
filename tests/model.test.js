@@ -13,3 +13,9 @@ test('counts a quoted empty value as a row while skipping a blank line',()=>{
  assert.deepEqual(parse('column\n\n""\n'),[['column'],['']]);
  assert.match(analyze(['column\n""']),/Data rows: 1[\s\S]*column: unknown, 1 blank/);
 });
+
+test('handles CRLF line endings, blank lines, quoted empty fields, and multiline cells',()=>{
+ const csv = 'note\r\n\r\n""\r\n"first\r\n\r\nlast"\r\nplain\r\n';
+ assert.deepEqual(parse(csv),[['note'],[''],['first\n\nlast'],['plain']]);
+ assert.match(analyze([csv]),/Data rows: 3[\s\S]*Ragged rows: 0[\s\S]*note: text, 1 blank/);
+});
